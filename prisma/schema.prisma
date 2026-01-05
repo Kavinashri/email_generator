@@ -1,0 +1,18 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Template {
+  id              Int      @id @default(autoincrement())
+  name            String
+  purpose         String
+  tone            String
+  subjectTemplate String?
+  template        String
+  createdAt       DateTime @default(now())
+}
